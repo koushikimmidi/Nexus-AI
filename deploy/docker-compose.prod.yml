@@ -1,0 +1,46 @@
+# Production overrides for the VPS (spec §35, docs/RUNBOOKS/deploy_vps.md). From the repo root on the VPS:
+#   docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml up -d --build
+# Adds Caddy (automatic HTTPS) in front of the dashboard; every other port stays bound to 127.0.0.1 (ufw allows only
+# 22/80/443). Needs in .env: NEXUS_DOMAIN (DNS A record → the VPS static IP) and NEXUS_ACME_EMAIL.
+# Paper trading stays the default: nothing here changes the operating mode, risk limits or strategies.
+
+x-prod-env: &prod-env
+  NEXUS_ENV: prod
+  NEXUS_COOKIE_SECURE: "true"
+  NEXUS_PUBLIC_BASE_URL: https://${NEXUS_DOMAIN:?set NEXUS_DOMAIN in .env}
+  NEXUS_CORS_ORIGINS: '["https://${NEXUS_DOMAIN}"]'
+  NEXUS_LOG_JSON: "true"
+
+x-logging: &logging
+  logging:
+    driver: json-file
+    options: { max-size: "20m", max-file: "5" }
+
+services:
+  db: { <<: *logging }
+  redis: { <<: *logging }
+  backup: { <<: *logging }
+  migrate: { <<: *logging, environment: *prod-env }
+  api: { <<: *logging, environment: *prod-env }
+  worker: { <<: *logging, environment: *prod-env }
+  marketdata: { <<: *logging, environment: *prod-env }
+  web: { <<: *logging }
+
+  caddy:
+    <<: *logging
+    image: caddy:2-alpine
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      NEXUS_DOMAIN: ${NEXUS_DOMAIN}
+      NEXUS_ACME_EMAIL: ${NEXUS_ACME_EMAIL:?set NEXUS_ACME_EMAIL in .env}
+      NEXUS_WEB_PORT: ${NEXUS_WEB_PORT:-8088}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [web]
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

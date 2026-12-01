@@ -1,0 +1,41 @@
+# News sources (spec §7.M, docs/DATA_SOURCES.md). Only headline + summary + URL are stored (licence SUMMARY_ONLY).
+# Enable a feed only after checking its terms permit automated reading. Each source is polled every 15 minutes.
+version: 1
+user_agent: "nexus-research/0.1 (personal research tool)"
+rss:
+  - id: fed_press
+    name: Federal Reserve press releases
+    url: https://www.federalreserve.gov/feeds/press_all.xml
+    credibility: primary
+    enabled: true
+    note: US government work; checked reachable 2026-11-27
+  - id: ecb_press
+    name: European Central Bank press
+    url: https://www.ecb.europa.eu/rss/press.html
+    credibility: primary
+    enabled: true
+    note: checked reachable 2026-11-27
+  - id: boj_whatsnew
+    name: Bank of Japan what's new
+    url: https://www.boj.or.jp/en/rss/whatsnew.xml
+    credibility: primary
+    enabled: true
+    note: checked reachable 2026-11-27
+  - id: rbi_press
+    name: Reserve Bank of India press releases
+    url: https://www.rbi.org.in/pressreleases_rss.xml
+    credibility: primary
+    enabled: false
+    note: "feed says 'Copyright Reserve Bank of India. All Rights Reserved' - enable after you check RBI's terms (decision D4 pattern)"
+gdelt:
+  enabled: true
+  endpoint: https://api.gdeltproject.org/api/v2/doc/doc
+  min_interval_seconds: 6        # GDELT asks for at most one request every 5 seconds
+  max_records: 75
+  timespan: 30min
+  # One request per query per cycle. GDELT terms: free incl. commercial use, citation required.
+  queries:
+    - '(sensex OR nifty OR "national stock exchange" OR sebi) sourcecountry:IN'
+    - '("Reserve Bank of India" OR "RBI policy" OR "repo rate") '
+    - '(crude OR brent OR opec) (india OR rupee)'
+    - '(tariff OR sanctions OR "export ban") india'

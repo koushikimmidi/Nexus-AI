@@ -1,0 +1,24 @@
+.env
+*.env.local
+__pycache__/
+.venv/
+node_modules/
+dist/
+data/
+*.log
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Phase 14: database backups (local; copy them off-machine too — see docs/RUNBOOKS)
+backups/
+# Phase 14: decrypted secrets never leave .env; age private keys never enter the repo
+.env.tmp
+keys.txt
+*.agekey
+
+# Build / test artefacts
+.coverage
+coverage.xml
+htmlcov/
+*.tsbuildinfo

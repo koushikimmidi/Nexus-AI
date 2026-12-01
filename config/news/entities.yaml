@@ -1,0 +1,47 @@
+# Non-company entities for deterministic resolution (spec §9.1 step 5). Keys are stable refs; values are keywords
+# matched on word boundaries, case-insensitive. Company names come from the instrument master and index files.
+version: 1
+commodity:
+  crude_oil: [crude oil, brent, wti, crude prices, opec, opec+]
+  natural_gas: [natural gas, lng]
+  gold: [gold prices, gold price, bullion]
+  silver: [silver prices]
+  copper: [copper prices, copper]
+  aluminium: [aluminium, aluminum]
+  steel: [steel prices, steel output, steel]
+  coal: [coal]
+  fertiliser: [urea, dap fertiliser, fertiliser, fertilizer]
+country:
+  usa: [united states, u.s., washington, white house]
+  china: [china, beijing, chinese]
+  russia: [russia, moscow, kremlin]
+  middle_east: [iran, israel, saudi arabia, gulf, red sea, strait of hormuz, houthi]
+  europe: [european union, eurozone]
+  japan: [japan, tokyo]
+regulator:
+  rbi: [reserve bank of india, rbi, mpc, monetary policy committee]
+  sebi: [sebi, securities and exchange board of india]
+  fed: [federal reserve, fomc, the fed]
+  ecb: [european central bank, ecb]
+  boj: [bank of japan, boj]
+  gst_council: [gst council]
+  usfda: [usfda, us fda, food and drug administration]
+sector:
+  banks: [banking sector, banks, lenders, psu banks, private banks]
+  it_services: [it services, indian it, software exporters]
+  pharma: [pharma, pharmaceutical, drugmakers]
+  auto: [automakers, auto sales, two-wheeler, passenger vehicle]
+  metals: [metal stocks, metals]
+  fmcg: [fmcg, consumer goods]
+  realty: [real estate, realty]
+  oil_gas: [oil marketing companies, omcs, refiners]
+  defence: [defence stocks, defence orders]
+  power: [power demand, power sector]
+index:
+  nifty50: [nifty, nifty 50]
+  sensex: [sensex]
+  banknifty: [bank nifty, nifty bank]
+# Uppercase tokens never treated as tickers even if they match an NSE symbol.
+ticker_stoplist: [IT, AI, US, UK, EU, GDP, CEO, CFO, IPO, RBI, SEBI, NSE, BSE, FII, DII, FPI, GST, USD, INR, PSU, OMC,
+                  ETF, EV, MPC, FY, Q1, Q2, Q3, Q4, YOY, QOQ, MD, CNBC, BBC, PTI, ANI, LNG, OPEC, ECB, BOJ, FED,
+                  ONE, ALL, NEW, TOP, BIG]

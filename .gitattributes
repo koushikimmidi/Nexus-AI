@@ -1,0 +1,5 @@
+# Keep LF everywhere: shell scripts and config files are run/read inside Linux containers and on the VPS.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary

@@ -1,0 +1,30 @@
+# Caddy in front of the dashboard on the VPS (deploy/docker-compose.prod.yml). Caddy obtains and renews the TLS
+# certificate itself (Let's Encrypt) once NEXUS_DOMAIN's DNS A record points at this server.
+{
+	email {$NEXUS_ACME_EMAIL}
+}
+
+{$NEXUS_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Frame-Options DENY
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# Optional: allow the dashboard only from your own IPs (home broadband, phone hotspot are often dynamic, so this
+	# is off by default; login + authenticator code protect it). The Kite login redirect lands on /api/kite/callback
+	# in YOUR browser, so it is covered by the same allowlist.
+	# @outside not remote_ip 203.0.113.10/32
+	# respond @outside 403
+
+	# /api/metrics is for a scraper with the bearer token; keep it reachable only from localhost/VPN by default.
+	@metrics path /api/metrics
+	respond @metrics 404
+
+	reverse_proxy web:80
+}

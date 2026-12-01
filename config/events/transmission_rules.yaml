@@ -1,0 +1,104 @@
+# Transmission hypothesis library (spec §9.3). STARTING HYPOTHESES, NOT TRUTHS.
+# Every rule starts UNVALIDATED. It becomes VALIDATED only when event studies on your stored data show a significant
+# abnormal return in the stated direction (BH-adjusted p ≤ 0.10, n ≥ 20 events, window [0,+5]); DECAYING when the most
+# recent third of events no longer agrees. Edit freely; bump `version` when you change a rule.
+#
+# trigger.type factor_move: a factor shock (config/events/factors.yaml), direction up|down.
+# trigger.type event_type: a classified news event; optional sentiment filter.
+# affected[].select: industries (NSE industry, case-insensitive substring), symbols (NSE), graph (relationship to an
+#   entity, verified claims only), or named (companies named in the news).
+version: 1
+rules:
+  - id: crude_up_input_cost
+    version: "1"
+    trigger: {type: factor_move, factor: brent, direction: up}
+    affected:
+      - {select: {symbols: [BPCL, HINDPETRO, IOC]}, direction: negative, note: oil marketing companies (marketing margin squeeze)}
+      - {select: {symbols: [ASIANPAINT, BERGEPAINT, KANSAINER, INDIGOPNTS]}, direction: negative, note: paints (crude-linked inputs)}
+      - {select: {symbols: [MRF, APOLLOTYRE, CEATLTD, JKTYRE, BALKRISIND]}, direction: negative, note: tyres}
+      - {select: {symbols: [INDIGO, SPICEJET]}, direction: negative, note: aviation (fuel cost)}
+      - {select: {graph: {rel: INPUT_COST_EXPOSURE, to: "commodity:crude_oil"}}, direction: negative, note: declared crude-linked input costs}
+      - {select: {symbols: [ONGC, OIL]}, direction: positive, note: upstream producers (realisation)}
+    horizon_days: 5
+    rationale: "Crude ↑ → input-cost pressure for OMCs, paints, tyres, aviation; realisation benefit for upstream."
+  - id: inr_depreciation_exporters
+    version: "1"
+    trigger: {type: factor_move, factor: usdinr, direction: up}
+    affected:
+      - {select: {industries: ["Information Technology"]}, direction: positive, note: IT services exporters}
+      - {select: {industries: ["Healthcare"]}, direction: positive, note: pharma exporters}
+      - {select: {graph: {rel: CURRENCY_EXPOSURE, to: "factor:usdinr"}}, direction: positive, note: declared net exporters}
+    horizon_days: 5
+    rationale: "INR depreciation → revenue tailwind for exporters; headwind for importers / unhedged foreign debt."
+  - id: rbi_easing_rate_sensitive
+    version: "1"
+    trigger: {type: event_type, event_types: [macro_india.rate_decision, macro_india.liquidity], sentiment: positive}
+    affected:
+      - {select: {industries: ["Financial Services", "Realty", "Automobile and Auto Components"]}, direction: positive, note: credit-sensitive demand}
+    horizon_days: 5
+    rationale: "RBI rate cut / liquidity easing → banks, NBFCs, housing finance, realty, autos."
+  - id: us_yields_up_fpi_risk
+    version: "1"
+    trigger: {type: factor_move, factor: us10y, direction: up}
+    affected:
+      - {select: {industries: ["Financial Services", "Information Technology"]}, direction: negative, note: large FPI-owned sectors}
+    horizon_days: 5
+    rationale: "US yields ↑ / dollar ↑ → FPI outflow risk, pressure on high-valuation and FPI-heavy names."
+  - id: dollar_up_fpi_risk
+    version: "1"
+    trigger: {type: factor_move, factor: dxy, direction: up}
+    affected:
+      - {select: {industries: ["Financial Services"]}, direction: negative, note: FPI-heavy financials}
+    horizon_days: 5
+    rationale: "Dollar strength → EM outflow pressure."
+  - id: monsoon_rural_demand
+    version: "1"
+    trigger: {type: event_type, event_types: [macro_india.monsoon]}
+    affected:
+      - {select: {industries: ["Fast Moving Consumer Goods"]}, direction: with_sentiment, note: rural FMCG demand}
+      - {select: {symbols: [HEROMOTOCO, BAJAJ-AUTO, ESCORTS, MM]}, direction: with_sentiment, note: two-wheelers and tractors}
+      - {select: {industries: ["Chemicals"]}, direction: with_sentiment, note: fertilisers and agrochemicals}
+    horizon_days: 20
+    rationale: "Monsoon outcome → rural demand: FMCG, two-wheelers, tractors, fertilisers, agrochemicals."
+  - id: china_stimulus_metals
+    version: "1"
+    trigger: {type: event_type, event_types: [global_macro.china], sentiment: positive}
+    affected:
+      - {select: {industries: ["Metals & Mining"]}, direction: positive, note: metals and mining}
+    horizon_days: 5
+    rationale: "China stimulus / steel output cuts → metals and mining."
+  - id: us_tech_it_services
+    version: "1"
+    trigger: {type: factor_move, factor: nasdaq, direction: down}
+    affected:
+      - {select: {industries: ["Information Technology"]}, direction: negative, note: Indian IT services}
+    horizon_days: 3
+    rationale: "US tech sell-off / recession risk → Indian IT services."
+  - id: usfda_action_pharma
+    version: "1"
+    trigger: {type: event_type, event_types: [company.product_recall, company.regulatory_action]}
+    affected:
+      - {select: {named: true}, direction: negative, note: the named company (plant-level action)}
+    horizon_days: 5
+    rationale: "USFDA warning letter / import alert → the specific pharma company."
+  - id: govt_capex_capital_goods
+    version: "1"
+    trigger: {type: event_type, event_types: [sector.govt_capex], sentiment: positive}
+    affected:
+      - {select: {industries: ["Capital Goods", "Construction", "Construction Materials"]}, direction: positive, note: capital goods, defence, railways, cement}
+    horizon_days: 20
+    rationale: "Government capex / defence / railway announcements → capital goods, defence, railway PSUs, cement."
+  - id: shipping_disruption
+    version: "1"
+    trigger: {type: event_type, event_types: [geopolitical.shipping]}
+    affected:
+      - {select: {graph: {rel: REVENUE_EXPOSURE, to: "country:europe"}}, direction: negative, note: freight-sensitive exporters to Europe}
+    horizon_days: 5
+    rationale: "Shipping disruptions → exporters and freight-sensitive importers."
+  - id: named_company_news
+    version: "1"
+    trigger: {type: event_type, event_types: ["company.*"]}
+    affected:
+      - {select: {named: true}, direction: with_sentiment, note: first-order — the company in the news}
+    horizon_days: 5
+    rationale: "Company-specific news moves the named company in the direction of the news."

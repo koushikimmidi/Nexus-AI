@@ -1,0 +1,10 @@
+# Domain credibility tiers (spec §9.1 step 4): primary > tier1 > established > secondary > social.
+# Unlisted domains are "secondary". Subdomains inherit (e.g. m.economictimes... -> economictimes.indiatimes.com).
+version: 1
+primary: [nseindia.com, bseindia.com, rbi.org.in, sebi.gov.in, pib.gov.in, federalreserve.gov, ecb.europa.eu,
+          boj.or.jp, mca.gov.in, finmin.nic.in, commerce.gov.in]
+tier1: [reuters.com, bloomberg.com, apnews.com, ft.com, wsj.com]
+established: [economictimes.indiatimes.com, livemint.com, business-standard.com, thehindubusinessline.com,
+              financialexpress.com, moneycontrol.com, ndtvprofit.com, thehindu.com, indianexpress.com,
+              hindustantimes.com, cnbctv18.com, bbc.com, bbc.co.uk, cnbc.com, nikkei.com, scmp.com]
+social: [twitter.com, x.com, reddit.com, facebook.com, t.me, youtube.com]

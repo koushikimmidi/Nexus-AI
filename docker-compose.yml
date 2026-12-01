@@ -1,0 +1,98 @@
+# NEXUS AI — local stack. All ports bind to 127.0.0.1 only.
+name: nexus
+
+x-backend: &backend
+  build: { context: ., dockerfile: backend/Dockerfile, target: base }
+  image: nexus-backend:dev
+  env_file: .env
+  volumes: ["./data/inbox:/app/data/inbox:ro", "./backups:/app/backups:ro", "./config/calendar:/app/config/calendar:ro"]
+  environment:
+    NEXUS_DATABASE_URL: postgresql+psycopg://nexus:${POSTGRES_PASSWORD}@db:5432/nexus
+    NEXUS_REDIS_URL: redis://redis:6379/0
+  restart: unless-stopped
+
+services:
+  db:
+    image: timescale/timescaledb-ha:pg17
+    environment:
+      POSTGRES_USER: nexus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: nexus
+    volumes: [pgdata:/home/postgres/pgdata]
+    ports: ["127.0.0.1:5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexus -d nexus"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redisdata:/data]
+    ports: ["127.0.0.1:6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  migrate:
+    <<: *backend
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
+    <<: *backend
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 10s
+      retries: 10
+
+  worker:
+    <<: *backend
+    command: ["python", "-m", "app.worker"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+  marketdata:
+    <<: *backend
+    command: ["python", "-m", "app.market_data.stream"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+  backup:
+    # Nightly pg_dump + checksum + retention (deploy/backup/backup.sh); same image as db so tools/extension match.
+    image: timescale/timescaledb-ha:pg17
+    entrypoint: ["bash", "/scripts/backup.sh", "loop"]
+    user: root
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      PGHOST: db
+      TZ: Asia/Kolkata
+      BACKUP_AT: ${NEXUS_BACKUP_AT:-02:30}
+      BACKUP_KEEP_DAYS: ${NEXUS_BACKUP_KEEP_DAYS:-14}
+    volumes: ["./backups:/backups", "./deploy/backup:/scripts:ro"]
+    depends_on:
+      db: { condition: service_healthy }
+    restart: unless-stopped
+
+  web:
+    build: { context: frontend }
+    image: nexus-web:dev
+    ports: ["127.0.0.1:${NEXUS_WEB_PORT:-8088}:80"]
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:

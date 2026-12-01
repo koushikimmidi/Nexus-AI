@@ -1,0 +1,39 @@
+# NSE Capital Market segment trading calendar 2026. Copied from NSE's official circulars, read 2026-12-01:
+#   1. NSE/CMTR/71775 (Circular 172/2025, 12 Dec 2025) "Trading holidays for the calendar year 2026"  ← source_url
+#      https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf
+#   2. NSE/CMTR/72260 (Circular 07/2026, 12 Jan 2026): adds Thursday 15 Jan 2026 as a trading holiday
+#      (Municipal Corporation Election in Maharashtra), "in partial modification" of circular 1.
+#      https://nsearchives.nseindia.com/content/circulars/CMTR72260.pdf
+#   3. NSE/CMTR/76941 (Circular 149/2026, 19 Oct 2026): Muhurat trading on Sunday 8 Nov 2026.
+#      https://nsearchives.nseindia.com/content/circulars/CMTR76941.pdf
+# Weekend holidays per circular 1 (closed anyway): 15 Feb Mahashivratri (Sun), 21 Mar Id-Ul-Fitr (Sat),
+# 15 Aug Independence Day (Sat), 8 Nov Diwali Laxmi Pujan (Sun; Muhurat session below).
+# NSE Clearing's separate *settlement* holidays (NCL/CMPT/71904) are NOT trading holidays and are not listed here.
+exchange: NSE
+year: 2026
+source_url: https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf
+verified_on: 2026-12-01
+regular_session:
+  open: "09:15"
+  close: "15:30"
+holidays:
+  - { date: 2026-01-15, name: "Municipal Corporation Election in Maharashtra (NSE/CMTR/72260)" }  # Thursday
+  - { date: 2026-01-26, name: "Republic Day" }                          # Monday
+  - { date: 2026-03-03, name: "Holi" }                                  # Tuesday
+  - { date: 2026-03-26, name: "Shri Ram Navami" }                       # Thursday
+  - { date: 2026-03-31, name: "Shri Mahavir Jayanti" }                  # Tuesday
+  - { date: 2026-04-03, name: "Good Friday" }                           # Friday
+  - { date: 2026-04-14, name: "Dr. Baba Saheb Ambedkar Jayanti" }       # Tuesday
+  - { date: 2026-05-01, name: "Maharashtra Day" }                       # Friday
+  - { date: 2026-05-28, name: "Bakri Id" }                              # Thursday
+  - { date: 2026-06-26, name: "Muharram" }                              # Friday
+  - { date: 2026-09-14, name: "Ganesh Chaturthi" }                      # Monday
+  - { date: 2026-10-02, name: "Mahatma Gandhi Jayanti" }                # Friday
+  - { date: 2026-10-20, name: "Dussehra" }                              # Tuesday
+  - { date: 2026-11-10, name: "Diwali-Balipratipada" }                  # Tuesday
+  - { date: 2026-11-24, name: "Prakash Gurpurb Sri Guru Nanak Dev" }    # Tuesday
+  - { date: 2026-12-25, name: "Christmas" }                             # Friday
+special_sessions:
+  # Circular 3: pre-open 14:05–14:20, continuous trading 14:20, normal close 15:30 (non-CAS securities; CAS
+  # securities' continuous session ends 15:15, closing auction 15:20–15:35).
+  - { date: 2026-11-08, type: muhurat, open: "14:20", close: "15:30", note: "Diwali Muhurat trading, NSE/CMTR/76941" }

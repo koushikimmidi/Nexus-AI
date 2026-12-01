@@ -1,0 +1,61 @@
+# Event taxonomy (spec §9.2). Extensible: add types here; bump version. The classifier may only choose these keys.
+version: "1.0"
+types:
+  company.results: Quarterly/annual results released
+  company.guidance_change: Management raises/cuts guidance
+  company.order_win: Order win or contract award
+  company.order_loss: Order loss or contract cancellation
+  company.capacity_addition: New plant / capacity expansion
+  company.mna: Merger, acquisition, demerger, stake sale
+  company.management_change: CEO/CFO/board change or exit
+  company.fraud_governance: Fraud, governance lapse, auditor resignation, forensic concerns
+  company.litigation: Lawsuit, court ruling, tax demand
+  company.rating_action: Credit rating upgrade/downgrade/watch
+  company.regulatory_action: Regulator order/penalty against the company
+  company.product_approval: Product approval (e.g. USFDA ANDA)
+  company.product_recall: Recall, warning letter, import alert
+  company.plant_shutdown: Fire, accident, strike, plant shutdown
+  company.pledge_change: Promoter pledge created or released
+  company.block_deal: Large block/bulk deal, stake sale by holder
+  company.buyback: Share buyback
+  company.dividend: Dividend announcement
+  company.split_bonus: Stock split or bonus
+  company.other: Other company-specific news
+  sector.tax_duty_change: Tax or duty change affecting a sector
+  sector.pli: Production-linked incentive scheme
+  sector.price_control: Price control (e.g. NPPA, fuel pricing)
+  sector.trade_ban: Export/import ban or restriction
+  sector.licence_auction: Licence, spectrum or mining auction
+  sector.regulator_circular: Regulator circular affecting a sector
+  sector.govt_capex: Government capex / procurement announcement
+  sector.other: Other sector news
+  macro_india.rate_decision: RBI policy rate decision
+  macro_india.inflation_surprise: India CPI/WPI surprise
+  macro_india.growth_data: GDP/IIP/PMI release or surprise
+  macro_india.fiscal: Budget or fiscal announcement
+  macro_india.liquidity: Liquidity operation or change
+  macro_india.monsoon: Monsoon forecast or outcome
+  macro_india.other: Other India macro news
+  global_macro.central_bank: Fed/ECB/BoJ or other central bank decision or guidance
+  global_macro.us_data: US inflation/jobs/growth data
+  global_macro.china: China stimulus or data
+  global_macro.recession_signal: Global recession signal
+  global_macro.yields_dollar: Bond yield or dollar shock
+  global_macro.other: Other global macro news
+  commodity.supply_shock: Commodity supply disruption
+  commodity.opec: OPEC+ decision
+  commodity.price_move: Large commodity price move
+  geopolitical.conflict: War or armed conflict
+  geopolitical.sanctions: Sanctions
+  geopolitical.shipping: Shipping-lane disruption
+  geopolitical.tariffs: Tariffs or anti-dumping duties
+  geopolitical.trade_deal: Trade agreement
+  geopolitical.visa_policy: Visa/immigration policy change
+  natural.weather: Flood, cyclone, heatwave, drought
+  natural.pandemic: Pandemic or epidemic
+  market_structure.index_change: Index inclusion/exclusion or rebalancing
+  market_structure.fo_ban: F&O ban entry/exit
+  market_structure.surveillance: Surveillance action (ASM/GSM etc.)
+  market_structure.sebi_rule: SEBI market-structure rule change
+  market_structure.other: Other market-structure news
+  not_market_relevant: Not relevant to Indian equities

@@ -1,0 +1,11 @@
+# TEST FIXTURE ONLY: synthetic year, not real NSE holidays.
+exchange: NSE
+year: 2031
+source_url: https://example.test/fixture
+verified_on: 2026-11-26
+regular_session: { open: "09:15", close: "15:30" }
+holidays:
+  - { date: 2031-01-01, name: "Fixture Holiday A" }   # Wednesday
+  - { date: 2031-01-03, name: "Fixture Holiday B" }   # Friday
+special_sessions:
+  - { date: 2031-01-05, type: muhurat, open: "18:00", close: "19:00" }  # Sunday

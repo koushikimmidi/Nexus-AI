@@ -1,0 +1,12 @@
+# Copy to nse_<YYYY>.yaml and fill from the official NSE circular. Example values below are illustrative ONLY.
+exchange: NSE
+year: 2027
+source_url: https://www.nseindia.com/   # replace with the exact circular PDF URL
+verified_on: 2026-12-01                 # the date you checked the circular
+regular_session:
+  open: "09:15"
+  close: "15:30"
+holidays:
+  - { date: 2027-01-26, name: "Republic Day" }   # replace with the circular's list
+special_sessions: []
+#  - { date: 2027-10-29, type: muhurat, open: "18:00", close: "19:00", note: "per NSE circular ..." }

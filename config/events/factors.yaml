@@ -1,0 +1,35 @@
+# Factors for extended sensitivities (sens-1.0, 250-day window) and shock detection (spec §8.4, §9.1).
+# source: index (Kite index candles, same-day) | fred (FRED series, aligned to the next Indian session) | flows (FII net)
+# A shock is a daily change whose z-score vs the trailing 250 observations is ≥ shock_z.
+# The Risk Engine keeps using exposure-1.0 (180-day, 5 factors); these do not change any risk limit.
+version: 1
+shock_z: 2.0
+factors:
+  nifty:   {source: index, id: "NIFTY 50",    transform: logret, label: "NIFTY 50",            event_type: market_structure.other}
+  vix:     {source: index, id: "INDIA VIX",   transform: logret, label: "India VIX",           event_type: global_macro.recession_signal}
+  brent:   {source: fred,  id: DCOILBRENTEU,  transform: logret, label: "Brent crude",         event_type: commodity.price_move}
+  usdinr:  {source: fred,  id: DEXINUS,       transform: logret, label: "USD/INR",             event_type: global_macro.yields_dollar}
+  dxy:     {source: fred,  id: DTWEXBGS,      transform: logret, label: "US dollar index",     event_type: global_macro.yields_dollar}
+  us10y:   {source: fred,  id: DGS10,         transform: diff,   label: "US 10Y yield",        event_type: global_macro.yields_dollar}
+  nasdaq:  {source: fred,  id: NASDAQCOM,     transform: logret, label: "Nasdaq Composite",    event_type: global_macro.us_data}
+  sp500:   {source: fred,  id: SP500,         transform: logret, label: "S&P 500",             event_type: global_macro.us_data}
+  fii:     {source: flows, id: FII,           transform: level,  label: "FII net cash flow (₹ Cr)", event_type: macro_india.liquidity}
+# Own-sector index per NSE industry (from the NSE index CSV "Industry" column). Matching is case-insensitive.
+sector_index:
+  "Information Technology": "NIFTY IT"
+  "Financial Services": "NIFTY FIN SERVICE"
+  "Automobile and Auto Components": "NIFTY AUTO"
+  "Healthcare": "NIFTY PHARMA"
+  "Fast Moving Consumer Goods": "NIFTY FMCG"
+  "Metals & Mining": "NIFTY METAL"
+  "Realty": "NIFTY REALTY"
+  "Oil Gas & Consumable Fuels": "NIFTY ENERGY"
+  "Power": "NIFTY ENERGY"
+  "Media Entertainment & Publication": "NIFTY MEDIA"
+  "Construction": "NIFTY INFRA"
+  "Construction Materials": "NIFTY INFRA"
+  "Capital Goods": "NIFTY INFRA"
+  "Telecommunication": "NIFTY INFRA"
+  "Consumer Durables": "NIFTY CONSUMPTION"
+  "Consumer Services": "NIFTY CONSUMPTION"
+  "Chemicals": "NIFTY COMMODITIES"

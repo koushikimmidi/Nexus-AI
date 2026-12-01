@@ -1,0 +1,48 @@
+# XBRL element local-names -> NEXUS canonical line items (app/fundamentals/ratios.py).
+#
+# Indian listed-company results are filed in XBRL using the SEBI/exchange "Ind-AS financial results" taxonomy and
+# MCA Ind-AS taxonomy names (IFRS-derived). These aliases are a starting point and have NOT yet been checked against
+# a real filing (TODO.md). Importing a filing reports every numeric element it could not map, so this file can be
+# extended from real data instead of guesses. First alias found in the filing wins.
+version: 1
+items:
+  revenue: [RevenueFromOperations, Revenue]
+  other_income: [OtherIncome]
+  total_income: [Income, IncomeTotal, TotalIncome]
+  cost_materials: [CostOfMaterialsConsumed]
+  purchases_stock: [PurchasesOfStockInTrade]
+  change_inventories: [ChangesInInventoriesOfFinishedGoodsWorkInProgressAndStockInTrade]
+  employee_cost: [EmployeeBenefitExpense]
+  finance_costs: [FinanceCosts]
+  depreciation: [DepreciationDepletionAndAmortisationExpense, DepreciationAndAmortisationExpense]
+  other_expenses: [OtherExpenses]
+  total_expenses: [Expenses, ExpensesTotal, TotalExpenses]
+  exceptional_items: [ExceptionalItemsBeforeTax, ExceptionalItems]
+  pbt: [ProfitBeforeTax, ProfitLossBeforeTax]
+  tax: [TaxExpense, IncomeTaxExpense]
+  pat: [ProfitLossForPeriod, ProfitLoss]
+  pat_owners: [ProfitOrLossAttributableToOwnersOfParent, ProfitLossAttributableToOwnersOfParent]
+  eps_basic: [BasicEarningsLossPerShareFromContinuingAndDiscontinuedOperations, BasicEarningsLossPerShareFromContinuingOperations, BasicEarningsPerShare]
+  eps_diluted: [DilutedEarningsLossPerShareFromContinuingAndDiscontinuedOperations, DilutedEarningsLossPerShareFromContinuingOperations, DilutedEarningsPerShare]
+  cfo: [CashFlowsFromUsedInOperatingActivities, NetCashFlowsFromUsedInOperatingActivities]
+  capex: [PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities, PurchaseOfPropertyPlantAndEquipment]
+  dividends_paid: [DividendsPaidClassifiedAsFinancingActivities]
+  total_assets: [Assets, TotalAssets]
+  current_assets: [CurrentAssets]
+  current_liabilities: [CurrentLiabilities]
+  total_liabilities: [Liabilities, TotalLiabilities]
+  total_equity: [Equity, EquityAttributableToOwnersOfParent, TotalEquity]
+  equity_share_capital: [EquityShareCapital]
+  other_equity: [OtherEquity]
+  borrowings_noncurrent: [BorrowingsNoncurrent, NoncurrentBorrowings]
+  borrowings_current: [BorrowingsCurrent, CurrentBorrowings]
+  trade_receivables: [TradeReceivablesCurrent, CurrentTradeReceivables, TradeReceivables]
+  inventories: [Inventories]
+  trade_payables: [TradePayablesCurrent, CurrentTradePayables, TradePayables]
+  cash: [CashAndCashEquivalents]
+  ppe: [PropertyPlantAndEquipment]
+  paid_up_capital: [PaidUpValueOfEquityShareCapital]
+  face_value: [FaceValueOfEquityShareCapital]
+meta:
+  symbol: [Symbol, NSESymbol, NseSymbol]
+  nature: [NatureOfReportStandaloneConsolidated]

@@ -1,0 +1,22 @@
+# FRED series NEXUS fetches (personal, non-commercial use; never used for ML training — FRED terms).
+# Each id is verified against FRED's /series endpoint on first fetch; a wrong id shows up as an error in Data Health.
+# pit_method: obs_lag = market data known after that day's close; vintage = revised macro releases (ALFRED vintages).
+series:
+  # US rates & dollar
+  - { id: DGS2,    category: us_rates,    pit_method: obs_lag, lag_days: 1 }
+  - { id: DGS10,   category: us_rates,    pit_method: obs_lag, lag_days: 1 }
+  - { id: DTWEXBGS, category: fx,         pit_method: obs_lag, lag_days: 1 }   # broad trade-weighted USD index
+  - { id: DEXINUS, category: fx,          pit_method: obs_lag, lag_days: 1 }   # INR per USD (noon buying rate)
+  # Global equities & risk
+  - { id: SP500,     category: global_equity, pit_method: obs_lag, lag_days: 1 }
+  - { id: NASDAQCOM, category: global_equity, pit_method: obs_lag, lag_days: 1 }
+  - { id: NIKKEI225, category: global_equity, pit_method: obs_lag, lag_days: 1 }
+  - { id: VIXCLS,    category: risk,          pit_method: obs_lag, lag_days: 1 }
+  # Energy
+  - { id: DCOILBRENTEU, category: commodity, pit_method: obs_lag, lag_days: 7 }  # EIA spot, posted with a lag
+  - { id: DCOILWTICO,   category: commodity, pit_method: obs_lag, lag_days: 7 }
+  - { id: DHHNGSP,      category: commodity, pit_method: obs_lag, lag_days: 7 }
+  # Monthly (IMF primary commodity prices; India macro)
+  - { id: PCOPPUSDM,       category: commodity,  pit_method: obs_lag, lag_days: 45 }
+  - { id: INDIRLTLT01STM,  category: india_rates, pit_method: vintage, lag_days: 0 }  # India 10Y yield (monthly, OECD)
+  - { id: INDCPIALLMINMEI, category: india_macro, pit_method: vintage, lag_days: 0 }  # India CPI (OECD MEI)

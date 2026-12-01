@@ -1,0 +1,25 @@
+# Zerodha NSE equity charges, copied from the official page. Re-verify before changing anything that uses money.
+version: zerodha-2026-11-27
+source_url: https://zerodha.com/charges
+verified_on: 2026-11-27
+notes: >
+  Page shows no "effective from" date for NSE equity values. STT column mapping inferred from the page's
+  "Charges explained" text (delivery: both sides; intraday: sell side only). Statutory charges levied at actuals;
+  NEXUS does not model contract-note rounding (e.g. STT rounding to the rupee) - a small conservative-ish error.
+gst_pct: 18                 # on brokerage + SEBI + transaction (+ IPFT)
+sebi_per_crore: 10
+ipft_per_crore: 0.01        # NSE equity & futures, + GST
+delivery:
+  brokerage: { type: zero }
+  stt_buy_pct: 0.1
+  stt_sell_pct: 0.1
+  exchange_txn_pct: 0.00307 # NSE
+  stamp_buy_pct: 0.015
+  dp_per_scrip_sell_incl_gst: 15.34   # ₹3.5 CDSL + ₹9.5 Zerodha + ₹2.34 GST, per scrip per day sold
+intraday:
+  brokerage: { type: pct_capped, pct: 0.03, cap: 20 }  # per executed order
+  stt_buy_pct: 0
+  stt_sell_pct: 0.025
+  exchange_txn_pct: 0.00307
+  stamp_buy_pct: 0.003
+  dp_per_scrip_sell_incl_gst: 0
