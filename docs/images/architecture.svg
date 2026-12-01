@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="t d">
+  <title id="t">NEXUS AI architecture</title>
+  <desc id="d">Data sources feed ingestion and data quality into a point-in-time store. Intelligence modules and advisory AI agents inform a deterministic decision core: strategies, trade decision engine, Risk Engine and execution to a paper broker or Zerodha. Dashboard, Telegram, audit log and learning loop sit underneath.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .h { font: 700 14px "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .b { font: 600 13px "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .s { font: 400 11.5px "Segoe UI", Helvetica, Arial, sans-serif; fill: #475569; }
+      .t { font: 700 20px "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="960" height="600" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="32" y="44" class="t">How NEXUS AI is built</text>
+  <text x="32" y="66" class="s">Deterministic core, AI periphery: no LLM can place, size or approve an order.</text>
+
+  <!-- column headers -->
+  <text x="32"  y="104" class="h">1 · Data sources</text>
+  <text x="262" y="104" class="h">2 · Ingestion &amp; quality</text>
+  <text x="492" y="104" class="h">3 · Intelligence</text>
+  <text x="722" y="104" class="h">4 · Decision core</text>
+
+  <!-- column 1 -->
+  <g>
+    <rect x="32" y="118" width="200" height="62" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="46" y="142" class="b">Zerodha Kite Connect</text><text x="46" y="162" class="s">prices, ticks, holdings, orders</text>
+    <rect x="32" y="192" width="200" height="62" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="46" y="216" class="b">Macro &amp; cross-asset</text><text x="46" y="236" class="s">FRED, MCX / CDS contracts</text>
+    <rect x="32" y="266" width="200" height="62" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="46" y="290" class="b">Exchange data</text><text x="46" y="310" class="s">NSE calendar, filings, indices</text>
+    <rect x="32" y="340" width="200" height="62" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="46" y="364" class="b">News</text><text x="46" y="384" class="s">GDELT, RSS (untrusted input)</text>
+  </g>
+
+  <!-- column 2 -->
+  <g>
+    <rect x="262" y="118" width="200" height="62" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="276" y="142" class="b">Market data</text><text x="276" y="162" class="s">ticks → bars, backfill, gaps</text>
+    <rect x="262" y="192" width="200" height="62" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="276" y="216" class="b">Data quality</text><text x="276" y="236" class="s">outliers, corporate actions</text>
+    <rect x="262" y="266" width="200" height="136" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="276" y="292" class="b">Point-in-time store</text>
+    <text x="276" y="314" class="s">PostgreSQL 17 + TimescaleDB</text>
+    <text x="276" y="332" class="s">+ pgvector · Redis streams</text>
+    <text x="276" y="356" class="s">every value carries the time</text>
+    <text x="276" y="374" class="s">it became known (no look-ahead)</text>
+  </g>
+
+  <!-- column 3 -->
+  <g>
+    <rect x="492" y="118" width="200" height="62" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="506" y="142" class="b">Technical &amp; regime</text><text x="506" y="162" class="s">indicators, sectors, RS</text>
+    <rect x="492" y="192" width="200" height="62" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="506" y="216" class="b">Fundamentals</text><text x="506" y="236" class="s">forensics, flows, calendar</text>
+    <rect x="492" y="266" width="200" height="62" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="506" y="290" class="b">Event impact</text><text x="506" y="310" class="s">knowledge graph, event studies</text>
+    <rect x="492" y="340" width="200" height="62" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-dasharray="6 4"/>
+    <text x="506" y="364" class="b">AI research agents</text><text x="506" y="384" class="s">advisory only, cited, budgeted</text>
+  </g>
+
+  <!-- column 4 -->
+  <g>
+    <rect x="722" y="118" width="206" height="54" rx="10" fill="#eef2ff" stroke="#a5b4fc"/>
+    <text x="736" y="140" class="b">Strategies + backtester</text><text x="736" y="158" class="s">validated out-of-sample</text>
+    <rect x="722" y="184" width="206" height="54" rx="10" fill="#eef2ff" stroke="#a5b4fc"/>
+    <text x="736" y="206" class="b">Trade decision engine</text><text x="736" y="224" class="s">deterministic trade plans</text>
+    <rect x="722" y="250" width="206" height="60" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="2"/>
+    <text x="736" y="274" class="b">Risk Engine</text><text x="736" y="294" class="s">final authority, signed decisions</text>
+    <rect x="722" y="322" width="206" height="80" rx="10" fill="#eef2ff" stroke="#a5b4fc"/>
+    <text x="736" y="346" class="b">Execution</text>
+    <text x="736" y="366" class="s">Paper broker (default)</text>
+    <text x="736" y="384" class="s">Zerodha: LIMIT only + GTT stops</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <line x1="232" y1="149" x2="260" y2="149"/>
+    <line x1="232" y1="223" x2="260" y2="223"/>
+    <line x1="232" y1="297" x2="260" y2="320"/>
+    <line x1="232" y1="371" x2="260" y2="350"/>
+    <line x1="462" y1="149" x2="490" y2="149"/>
+    <line x1="462" y1="223" x2="490" y2="223"/>
+    <line x1="462" y1="320" x2="490" y2="297"/>
+    <line x1="462" y1="350" x2="490" y2="371"/>
+    <line x1="692" y1="149" x2="720" y2="149"/>
+    <line x1="692" y1="223" x2="720" y2="211"/>
+    <line x1="692" y1="297" x2="720" y2="211"/>
+    <line x1="692" y1="371" x2="720" y2="226" stroke-dasharray="5 4"/>
+    <line x1="825" y1="172" x2="825" y2="182"/>
+    <line x1="825" y1="238" x2="825" y2="248"/>
+    <line x1="825" y1="310" x2="825" y2="320"/>
+  </g>
+
+  <!-- bottom bar -->
+  <g>
+    <rect x="32" y="430" width="896" height="1" fill="#e2e8f0"/>
+    <text x="32" y="462" class="h">Around the core</text>
+    <rect x="32"  y="478" width="212" height="84" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="46" y="502" class="b">Dashboard</text><text x="46" y="522" class="s">React 19, 20 screens,</text><text x="46" y="540" class="s">password + TOTP login</text>
+    <rect x="260" y="478" width="212" height="84" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="274" y="502" class="b">Alerts &amp; approvals</text><text x="274" y="522" class="s">Telegram, approval queue,</text><text x="274" y="540" class="s">kill switch</text>
+    <rect x="488" y="478" width="212" height="84" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="502" y="502" class="b">Audit &amp; operations</text><text x="502" y="522" class="s">hash-chained audit log,</text><text x="502" y="540" class="s">backups, reconciliation</text>
+    <rect x="716" y="478" width="212" height="84" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="730" y="502" class="b">Learning loop</text><text x="730" y="522" class="s">outcomes, calibration,</text><text x="730" y="540" class="s">drift; changes need you</text>
+  </g>
+</svg>

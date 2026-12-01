@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" role="img" aria-labelledby="t d">
+  <title id="t">Operating modes and their gates</title>
+  <desc id="d">PAPER is the default. ASSISTED needs a paper track record, a capital cap, a static IP, a compliance review and a clean reconciliation. AUTO needs an ASSISTED track record and daily arming. Any loss-limit breach or the kill switch returns the system to PAPER.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <style>
+      .m { font: 700 18px "Segoe UI", Helvetica, Arial, sans-serif; }
+      .b { font: 600 12.5px "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .s { font: 400 11.5px "Segoe UI", Helvetica, Arial, sans-serif; fill: #475569; }
+      .t { font: 700 20px "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .w { font: 600 12.5px "Segoe UI", Helvetica, Arial, sans-serif; fill: #dc2626; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="960" height="380" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="32" y="44" class="t">Operating modes</text>
+  <text x="32" y="66" class="s">Each step up needs evidence and your authenticator code. Stepping down is always one click.</text>
+
+  <rect x="32"  y="88" width="220" height="104" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="142" y="118" text-anchor="middle" class="m" fill="#0369a1">PAPER</text>
+  <text x="142" y="142" text-anchor="middle" class="s">default · simulated broker</text>
+  <text x="142" y="160" text-anchor="middle" class="s">real market data, real charges</text>
+  <text x="142" y="178" text-anchor="middle" class="s">no money at risk</text>
+
+  <rect x="370" y="88" width="220" height="104" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="480" y="118" text-anchor="middle" class="m" fill="#b45309">ASSISTED</text>
+  <text x="480" y="142" text-anchor="middle" class="s">real orders via Zerodha</text>
+  <text x="480" y="160" text-anchor="middle" class="s">you approve every trade</text>
+  <text x="480" y="178" text-anchor="middle" class="s">stricter live limits</text>
+
+  <rect x="708" y="88" width="220" height="104" rx="14" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <text x="818" y="118" text-anchor="middle" class="m" fill="#be123c">AUTO</text>
+  <text x="818" y="142" text-anchor="middle" class="s">pre-approved strategies only</text>
+  <text x="818" y="160" text-anchor="middle" class="s">only on days you arm it</text>
+  <text x="818" y="178" text-anchor="middle" class="s">≤ 1 automatic entry a day</text>
+
+  <g stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)">
+    <line x1="252" y1="140" x2="368" y2="140"/>
+    <line x1="590" y1="140" x2="706" y2="140"/>
+  </g>
+  <text x="310" y="130" text-anchor="middle" class="b">gate A</text>
+  <text x="648" y="130" text-anchor="middle" class="b">gate B</text>
+
+  <rect x="32" y="212" width="438" height="92" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="48" y="236" class="b">Gate A: PAPER → ASSISTED</text>
+  <text x="48" y="256" class="s">≥ 60 paper trading days and ≥ 50 paper trades for the strategy,</text>
+  <text x="48" y="274" class="s">live capital cap set, static IP and compliance review recorded,</text>
+  <text x="48" y="292" class="s">clean reconciliation, kill switch armed</text>
+
+  <rect x="490" y="212" width="438" height="92" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="506" y="236" class="b">Gate B: ASSISTED → AUTO</text>
+  <text x="506" y="256" class="s">≥ 60 ASSISTED trading days and ≥ 30 closed live trades,</text>
+  <text x="506" y="274" class="s">live results not worse than paper, no reconciliation issues,</text>
+  <text x="506" y="292" class="s">fresh compliance review, strategy pre-approved</text>
+
+  <path d="M928,170 C952,170 952,342 860,342 L120,342 C20,342 12,180 30,172" fill="none" stroke="#dc2626"
+        stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#r)"/>
+  <text x="480" y="334" text-anchor="middle" class="w">any loss-limit breach or the kill switch → back to PAPER (entries stop)</text>
+</svg>

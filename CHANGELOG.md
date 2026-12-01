@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased: 2026-12-01
+- Public repository presentation: new README (motive, how it works, diagrams, structure, quick start, disclaimer),
+  `docs/INSTALLATION.md`, the previous README kept in full as `docs/FEATURE_GUIDE.md`, four SVG diagrams in
+  `docs/images/`, MIT `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`, issue and pull-request templates,
+  `.gitattributes` (LF line endings), tidier `.env.example`.
 - NSE trading calendar 2026 (`config/calendar/nse_2026.yaml`) from the official Capital Market circulars
   NSE/CMTR/71775 (holidays), NSE/CMTR/72260 (15 Jan 2026 added) and NSE/CMTR/76941 (Muhurat 8 Nov 2026, 14:20–15:30):
   16 weekday holidays, 246 sessions. 2027 not yet published by NSE.

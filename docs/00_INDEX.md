@@ -18,6 +18,8 @@
 | 14 | Critical decisions for you | [DECISIONS.md](DECISIONS.md) |
 | — | Assumptions | [ASSUMPTIONS.md](ASSUMPTIONS.md) |
 | — | Compliance checklist (primary sources, verification log) | [COMPLIANCE_CHECKLIST.md](COMPLIANCE_CHECKLIST.md) |
+| — | Installation guide | [INSTALLATION.md](INSTALLATION.md) |
+| — | Feature guide (every feature, by phase) | [FEATURE_GUIDE.md](FEATURE_GUIDE.md) |
 | — | Runbooks (operations, incidents, backups, deploy) | [RUNBOOKS/README.md](RUNBOOKS/README.md) |
 | — | API inventory | [API_INVENTORY.md](API_INVENTORY.md) |
 | — | ADRs | [ADR/](ADR/) |

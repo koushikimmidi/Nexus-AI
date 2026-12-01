@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220" role="img" aria-labelledby="t d">
+  <title id="t">NEXUS AI</title>
+  <desc id="d">Deterministic research, risk and execution desk for NSE equities. Paper trading by default.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#13233f"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="960" height="220" rx="18" fill="url(#bg)"/>
+  <!-- stylised price line -->
+  <polyline points="560,170 600,150 630,158 665,120 700,132 735,96 770,108 805,70 840,84 880,52 920,60"
+            fill="none" stroke="url(#line)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <g fill="#38bdf8" opacity="0.9">
+    <circle cx="665" cy="120" r="4"/><circle cx="735" cy="96" r="4"/><circle cx="805" cy="70" r="4"/><circle cx="880" cy="52" r="4"/>
+  </g>
+  <text x="48" y="92" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="52" font-weight="700" fill="#f8fafc">NEXUS AI</text>
+  <text x="50" y="128" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" fill="#cbd5e1">Deterministic research, risk &amp; execution desk for NSE equities</text>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">
+    <rect x="50" y="152" width="148" height="28" rx="14" fill="#0ea5e9" fill-opacity="0.18" stroke="#38bdf8"/>
+    <text x="124" y="171" text-anchor="middle" fill="#7dd3fc">PAPER by default</text>
+    <rect x="208" y="152" width="178" height="28" rx="14" fill="#10b981" fill-opacity="0.18" stroke="#34d399"/>
+    <text x="297" y="171" text-anchor="middle" fill="#6ee7b7">Risk Engine = final say</text>
+    <rect x="396" y="152" width="134" height="28" rx="14" fill="#f59e0b" fill-opacity="0.18" stroke="#fbbf24"/>
+    <text x="463" y="171" text-anchor="middle" fill="#fcd34d">AI is advisory only</text>
+  </g>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="t d">
+  <title id="t">Life of a trade in NEXUS AI</title>
+  <desc id="d">A signal after the close becomes a signed Risk Engine decision, waits for approval, is sent as a LIMIT order, is protected at the broker by a GTT stop and target after the fill, exits, is journaled and feeds the learning loop.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .n { font: 700 12px "Segoe UI", Helvetica, Arial, sans-serif; fill: #64748b; }
+      .b { font: 600 13.5px "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .s { font: 400 11.5px "Segoe UI", Helvetica, Arial, sans-serif; fill: #475569; }
+      .t { font: 700 20px "Segoe UI", Helvetica, Arial, sans-serif; fill: #0f172a; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="960" height="360" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="32" y="44" class="t">Life of a trade</text>
+  <text x="32" y="66" class="s">Every order passes the same deterministic path in paper and live; the AI never sits in it.</text>
+
+  <!-- row 1 -->
+  <g>
+    <rect x="32"  y="92" width="200" height="96" rx="12" fill="#eef2ff" stroke="#a5b4fc"/>
+    <text x="48" y="114" class="n">1</text><text x="62" y="114" class="b">Signal</text>
+    <text x="48" y="138" class="s">validated strategy, after the</text><text x="48" y="156" class="s">close; plan = entry zone,</text><text x="48" y="174" class="s">stop, target</text>
+    <rect x="264" y="92" width="200" height="96" rx="12" fill="#fef2f2" stroke="#f87171" stroke-width="2"/>
+    <text x="280" y="114" class="n">2</text><text x="294" y="114" class="b">Risk Engine</text>
+    <text x="280" y="138" class="s">every rule evaluated, sized,</text><text x="280" y="156" class="s">HMAC-signed decision with a</text><text x="280" y="174" class="s">short expiry</text>
+    <rect x="496" y="92" width="200" height="96" rx="12" fill="#fffbeb" stroke="#f59e0b"/>
+    <text x="512" y="114" class="n">3</text><text x="526" y="114" class="b">Approval</text>
+    <text x="512" y="138" class="s">PAPER: automatic · ASSISTED:</text><text x="512" y="156" class="s">you + TOTP · AUTO: armed today</text><text x="512" y="174" class="s">+ pre-approved strategy</text>
+    <rect x="728" y="92" width="200" height="96" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="744" y="114" class="n">4</text><text x="758" y="114" class="b">LIMIT order</text>
+    <text x="744" y="138" class="s">fresh risk check with the live</text><text x="744" y="156" class="s">quote; tagged, never retried</text><text x="744" y="174" class="s">blindly; no market orders</text>
+  </g>
+  <!-- row 2 -->
+  <g>
+    <rect x="728" y="222" width="200" height="96" rx="12" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="744" y="244" class="n">5</text><text x="758" y="244" class="b">Fill → protection</text>
+    <text x="744" y="268" class="s">GTT OCO stop + target sits at</text><text x="744" y="286" class="s">the broker: safe even if NEXUS</text><text x="744" y="304" class="s">is down</text>
+    <rect x="496" y="222" width="200" height="96" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="512" y="244" class="n">6</text><text x="526" y="244" class="b">Monitor &amp; exit</text>
+    <text x="512" y="268" class="s">trailing stops (never wider),</text><text x="512" y="286" class="s">reconciliation every 5 min,</text><text x="512" y="304" class="s">kill switch any time</text>
+    <rect x="264" y="222" width="200" height="96" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="280" y="244" class="n">7</text><text x="294" y="244" class="b">Journal &amp; audit</text>
+    <text x="280" y="268" class="s">P&amp;L after real charges,</text><text x="280" y="286" class="s">R-multiple, append-only,</text><text x="280" y="304" class="s">hash-chained audit trail</text>
+    <rect x="32"  y="222" width="200" height="96" rx="12" fill="#eef2ff" stroke="#a5b4fc"/>
+    <text x="48" y="244" class="n">8</text><text x="62" y="244" class="b">Learning loop</text>
+    <text x="48" y="268" class="s">outcomes vs backtest,</text><text x="48" y="286" class="s">calibration, drift; proposals</text><text x="48" y="304" class="s">need your approval</text>
+  </g>
+  <g stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#a)">
+    <line x1="232" y1="140" x2="262" y2="140"/>
+    <line x1="464" y1="140" x2="494" y2="140"/>
+    <line x1="696" y1="140" x2="726" y2="140"/>
+    <line x1="828" y1="188" x2="828" y2="220"/>
+    <line x1="728" y1="270" x2="698" y2="270"/>
+    <line x1="496" y1="270" x2="466" y2="270"/>
+    <line x1="264" y1="270" x2="234" y2="270"/>
+    <path d="M132,222 L132,206 L132,190" stroke-dasharray="5 4"/>
+  </g>
+</svg>
