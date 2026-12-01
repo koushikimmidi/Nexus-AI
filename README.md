@@ -188,6 +188,7 @@ nexus-ai/
 ├── config/                  versioned data: NSE calendar, charges, news sources, events, macro series
 ├── deploy/                  production compose, Caddyfile, VPS setup, backup service
 ├── scripts/                 checks, secrets scan, restore and chaos drills, Docker launcher
+├── site/                    project website (GitHub Pages, deployed by .github/workflows/pages.yml)
 ├── docs/                    specification, architecture, risk rules, runbooks, ADRs, guides, images
 ├── docker-compose.yml       local stack
 └── .env.example             configuration template (copy to .env)
